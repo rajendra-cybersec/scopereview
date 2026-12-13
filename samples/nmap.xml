@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<!DOCTYPE nmaprun>
+<nmaprun><host>
+  <address addr="192.0.2.10" addrtype="ipv4"/>
+  <address addr="2001:db8::10" addrtype="ipv6"/>
+  <hostnames><hostname name="portal.example.test" type="user"/></hostnames>
+  <ports><port protocol="tcp" portid="443"><state state="open"/><service name="https"/></port></ports>
+</host></nmaprun>

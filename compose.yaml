@@ -1,0 +1,25 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      DATABASE_URL: postgresql://scope:local-demo-password@db:5432/scope
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: scope
+      POSTGRES_PASSWORD: local-demo-password
+      POSTGRES_DB: scope
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "scope", "-d", "scope"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+    volumes:
+      - scope_data:/var/lib/postgresql/data
+volumes:
+  scope_data:

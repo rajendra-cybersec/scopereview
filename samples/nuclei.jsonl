@@ -1,0 +1,1 @@
+{"template-id":"synthetic-configuration-review","host":"https://api.example.test","info":{"name":"Sample configuration finding","severity":"high","classification":{"cvss-score":7.5,"cvss-metrics":"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"},"remediation":"Review the API gateway's access configuration and restrict the affected route."}}
